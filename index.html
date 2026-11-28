@@ -386,7 +386,6 @@
     .specs-table td { padding: 4px 0; font-size: 11px; }
     .specs-note { font-size: 10px; padding: 8px; }
     .legal-info { font-size: 10px; padding: 8px; }
-    .legal-warning { font-size: 10px; padding: 6px 8px; }
 
     /* Share button full width on mobile */
     .share-btn { padding: 10px; font-size: 13px; }
@@ -431,18 +430,6 @@
     font-weight: 600;
   }
   .empty-state button:hover { background: var(--red-dark); }
-
-  /* ============ LEGAL WARNING ============ */
-  .legal-warning {
-    margin-top: 8px;
-    padding: 8px 10px;
-    background: rgba(255, 60, 60, 0.1);
-    border: 1px solid rgba(255, 60, 60, 0.3);
-    border-radius: 6px;
-    font-size: 11px;
-    color: #ff6b6b;
-    line-height: 1.4;
-  }
 
   /* ============ EMBED MODE ============ */
   body.embed-mode {
@@ -503,7 +490,6 @@
     body.embed-mode .vlt-btn { padding: 5px 1px; font-size: 11px; }
     body.embed-mode .specs-table td { font-size: 11px; padding: 3px 0; }
     body.embed-mode .legal-info { font-size: 9px; }
-    body.embed-mode .legal-warning { font-size: 9px; }
   }
   body.embed-mode .sim-back-btn { color: #555; border-color: #ccc; }
   body.embed-mode .sim-back-btn:hover { color: #222; border-color: #999; }
@@ -524,7 +510,6 @@
   body.embed-mode .specs-note { background: rgba(212,165,32,0.08); border-color: rgba(212,165,32,0.2); color: #b8860b; }
   body.embed-mode .legal-info { background: #fff; border-color: #ddd; color: #555; }
   body.embed-mode .legal-info strong { color: #222; }
-  body.embed-mode .legal-warning { background: rgba(255,60,60,0.08); border-color: rgba(255,60,60,0.2); }
   body.embed-mode .ba-btn { background: #fff; border-color: #ddd; color: #666; }
   body.embed-mode .ba-btn:hover { border-color: #999; color: #333; }
   body.embed-mode .ba-btn.active { background: rgba(204,17,34,0.05); border-color: var(--red); color: var(--red); }
@@ -697,9 +682,6 @@
           <h4>Front Windows</h4>
         </div>
         <div class="vlt-grid" id="frontVLTGrid"></div>
-        <div class="legal-warning" id="legalWarning" style="display:none;">
-          &#x26A0; Below Texas legal limit (25% VLT min for front windows). Medical exemption required.
-        </div>
       </div>
 
       <!-- Rear Windows -->
@@ -784,6 +766,10 @@ const TINT_DATA = {
     ]
   }
 };
+
+// Texas law: front side windows must let through at least 25% of light.
+// The simulator only offers front shades at or above this limit.
+const TX_MIN_FRONT_VLT = 25;
 
 const VLT_NAMES = {
   5: 'Limo',
@@ -1037,7 +1023,7 @@ function setBrand(brand) {
 
   // Check if current VLT exists in new brand
   const shades = TINT_DATA[brand].shades;
-  if (appState.frontVLT !== null && !shades.find(s => s.vlt === appState.frontVLT)) {
+  if (appState.frontVLT !== null && (appState.frontVLT < TX_MIN_FRONT_VLT || !shades.find(s => s.vlt === appState.frontVLT))) {
     appState.frontVLT = null;
   }
   if (appState.rearVLT !== null && !shades.find(s => s.vlt === appState.rearVLT)) {
@@ -1058,6 +1044,7 @@ function buildVLTGrids() {
   const frontNone = createVLTButton(null, 'front');
   frontGrid.appendChild(frontNone);
   for (const shade of brand.shades) {
+    if (shade.vlt < TX_MIN_FRONT_VLT) continue; // darker than Texas allows on front windows
     frontGrid.appendChild(createVLTButton(shade.vlt, 'front'));
   }
 
@@ -1121,13 +1108,6 @@ function updateSpecs() {
   // Update labels
   document.getElementById('frontTintLabel').textContent = 'Front: ' + (appState.frontVLT ? appState.frontVLT + '% VLT' : 'None');
   document.getElementById('rearTintLabel').textContent = 'Rear: ' + (appState.rearVLT ? appState.rearVLT + '% VLT' : 'None');
-
-  // Texas legal warning: front windows must be 25% VLT or higher
-  const warning = document.getElementById('legalWarning');
-  if (warning) {
-    const illegal = appState.frontVLT !== null && appState.frontVLT < 25;
-    warning.style.display = illegal ? 'block' : 'none';
-  }
 }
 
 // ============ MASK-BASED WINDOW RENDERING ============

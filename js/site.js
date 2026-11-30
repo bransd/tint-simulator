@@ -84,6 +84,7 @@ if(filters) filters.addEventListener('click',e=>{const b=e.target.closest('butto
   document.querySelectorAll('#gallery figure').forEach(f=>f.hidden=!(b.dataset.f==='all'||f.dataset.cat===b.dataset.f));});
 
 /* design switch */
+let activeSec='home';
 const sw=document.querySelector('.switch');
 function setDesign(t){
   document.documentElement.setAttribute('data-theme',t);
@@ -91,7 +92,15 @@ function setDesign(t){
   try{localStorage.setItem('ts-design',t)}catch(e){}
   requestAnimationFrame(()=>{drawHero();drawSim();});
 }
-sw.addEventListener('click',e=>{const b=e.target.closest('button'); if(b) setDesign(b.dataset.t);});
+const ONE_PAGE='classic.html', PAGE_FOR={home:'./',services:'services.html',simulator:'tint-simulator.html',work:'our-work.html',about:'about.html',contact:'about.html#contact'};
+const pageKey=()=>({'services.html':'services','tint-simulator.html':'simulator','our-work.html':'work','about.html':location.hash==='#contact'?'contact':'about'})[location.pathname.split('/').pop()]||'home';
+sw.addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  const t=b.dataset.t, one=document.body.classList.contains('onepage');
+  // Classic lives on its own one-page file; Clean and Bold use the separate pages
+  if(one!==(t==='c')){try{localStorage.setItem('ts-design',t)}catch(_){} location.replace(one?(PAGE_FOR[activeSec]||'./'):ONE_PAGE+'#'+pageKey()); return;}
+  setDesign(t);
+});
 sw.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===document.documentElement.getAttribute('data-theme')));
 
 /* contact form */
@@ -120,6 +129,38 @@ if(heroCv||simCv){
   if(simCv) ro.observe(simCv);
   img.onload=()=>{drawHero();drawSim(); if(heroCv&&!reduce){let t0=null;const step=n=>{t0=t0||n;const k=Math.min(1,(n-t0)/1200);heroRange.value=Math.round(100-50*(1-(1-k)**3));drawHero();if(k<1)requestAnimationFrame(step);};requestAnimationFrame(step);}};
   img.src='img/cars.jpg';
+}
+
+/* one-page Classic: the tab for the section on screen is highlighted */
+if(document.body.classList.contains('onepage')){
+  const head=document.querySelector('header'), navEl=document.querySelector('header nav');
+  const tabs=[...navEl.querySelectorAll('a[href^="#"]')];
+  const secs=tabs.map(a=>document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
+  const pad=()=>{document.documentElement.style.scrollPaddingTop=(head.offsetHeight+2)+'px';};
+  let lockUntil=0;
+  const show=id=>{
+    activeSec=id;
+    tabs.forEach(a=>{
+      if(a.getAttribute('href')==='#'+id){
+        a.setAttribute('aria-current','true');
+        if(navEl.scrollWidth>navEl.clientWidth){const r=a.getBoundingClientRect(), n=navEl.getBoundingClientRect(); navEl.scrollLeft+=(r.left-n.left)-(n.width-r.width)/2;}
+      } else a.removeAttribute('aria-current');
+    });
+  };
+  const spy=()=>{
+    if(Date.now()<lockUntil||!secs.length) return;
+    const line=head.offsetHeight+60; let id=secs[0].id;
+    secs.forEach(s=>{if(s.getBoundingClientRect().top<=line) id=s.id;});
+    if(innerHeight+scrollY>=document.documentElement.scrollHeight-4) id=secs[secs.length-1].id;
+    if(id!==activeSec) show(id);
+  };
+  navEl.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]'); if(!a) return; show(a.getAttribute('href').slice(1)); lockUntil=Date.now()+1000; setTimeout(spy,1050);});
+  addEventListener('scroll',spy,{passive:true});
+  addEventListener('resize',()=>{pad();spy();});
+  pad(); spy();
+  const start=location.hash.slice(1); let moved=false;
+  ['wheel','touchstart','keydown'].forEach(ev=>addEventListener(ev,()=>{moved=true;},{passive:true,once:true}));
+  addEventListener('load',()=>{const t=start&&document.getElementById(start); if(t&&!moved) t.scrollIntoView({behavior:'instant',block:'start'});});
 }
 
 })();

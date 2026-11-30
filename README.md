@@ -19,16 +19,20 @@ Styles are in `css/site.css`, the script in `js/site.js`, and photos in `img/`.
 
 ## Three looks while we decide
 
-Every page has a bar at the top to switch between **Clean** (white, Inter), **Bold** (black, Barlow Condensed) and **Classic** (cream, Roboto Slab headings, stitched-line dividers). The choice is remembered in the browser.
+Every page has a bar at the top to switch between three looks. The choice is remembered in the browser.
+
+- **Clean** (white, Inter) and **Bold** (black, Barlow Condensed) use the separate pages: `index.html`, `services.html`, `tint-simulator.html`, `our-work.html` and `about.html`.
+- **Classic** (slate blue and red, Roboto Slab headings) is one scrolling page, `classic.html`, with a tab menu that stays at the top and jumps to Home, Services, Simulator, Our Work, About and Contact. Picking Classic on any page opens `classic.html` at the matching section, and picking Clean or Bold there goes back to the matching page.
 
 Once a look is picked:
 
 1. Delete the `<div class="mock">…</div>` bar from each page.
-2. In each page's `<head>`, change the theme script so it always sets the chosen look (`"a"` for Clean, `"b"` for Bold, `"c"` for Classic).
+2. For Clean or Bold, change the theme script in each page's `<head>` so it always sets the chosen look (`"a"` for Clean, `"b"` for Bold), and delete `classic.html`.
+3. For Classic, make `classic.html` the new `index.html` and delete the separate pages. The contact form there works the same way as below.
 
 ## Contact form
 
-The form on `about.html` is built but not connected yet. Until it is, pressing Send asks people to call 903-753-7456 instead.
+The form on `about.html` (and in the Contact section of `classic.html`) is built but not connected yet. Until it is, pressing Send asks people to call 903-753-7456 instead.
 
 To switch it on, set the form's `action` to a form service's address and change `data-ready="no"` to `data-ready="yes"`. The script posts the fields (name, phone, email, message, subject) as form data and asks for a JSON reply, which works with the common free services:
 

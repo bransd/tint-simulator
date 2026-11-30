@@ -17,14 +17,14 @@ The original 16-vehicle simulator app is still in `simulator/`, but the site doe
 
 Styles are in `css/site.css`, the script in `js/site.js`, and photos in `img/`.
 
-## Two looks while we decide
+## Three looks while we decide
 
-Every page has a bar at the top to switch between **Clean** (white, Inter) and **Bold** (black, Barlow Condensed). The choice is remembered in the browser.
+Every page has a bar at the top to switch between **Clean** (white, Inter), **Bold** (black, Barlow Condensed) and **Classic** (cream, Roboto Slab headings, stitched-line dividers). The choice is remembered in the browser.
 
 Once a look is picked:
 
 1. Delete the `<div class="mock">…</div>` bar from each page.
-2. In each page's `<head>`, change the theme script so it always sets the chosen look (`"a"` for Clean, `"b"` for Bold).
+2. In each page's `<head>`, change the theme script so it always sets the chosen look (`"a"` for Clean, `"b"` for Bold, `"c"` for Classic).
 
 ## Contact form
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tint Simulator | The Trim Shop, Longview TX</title>
-<meta name="description" content="Preview SolarFX window tint on 16 popular vehicles before you book at The Trim Shop in Longview, TX.">
+<meta name="description" content="Preview SolarFX window tint on a sedan, SUV, pickup or coupe before you book at The Trim Shop in Longview, TX.">
 <!-- Preview copy: remove the next line when this becomes trimshoplongview.com -->
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%231E2830%27/%3E%3Cpath d=%27M14 16h36v9H37v25H27V25H14z%27 fill=%27%23D11F35%27/%3E%3C/svg%3E">
@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&amp;family=Open+Sans:wght@400;600;700&amp;family=Inter:wght@400;500;600;700;800&amp;family=Barlow:wght@400;500;600;700&amp;family=Barlow+Condensed:wght@600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/site.css?v=1a22cb14">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -30,9 +30,22 @@
 <section data-view="simulator" id="main">
   <div class="band"><div class="wrap">
     <h1>Tint simulator</h1>
-    <p class="muted" style="margin-top:12px">Pick a vehicle like yours, choose a SolarFX film and a shade for the front and back windows, then call us to book. Front windows only offer shades that are legal in Texas.</p>
-    <iframe class="simframe" title="Window tint simulator" src="simulator/?embed=true" loading="lazy" allow="clipboard-write; web-share"></iframe>
-    <div class="row" style="margin-top:20px"><a class="btn" href="tel:+19037537456">Call 903-753-7456 to book</a><a class="btn ghost" href="simulator/">Open the simulator full screen</a></div>
+    <p class="muted" style="margin-top:12px">Pick the vehicle closest to yours, choose a SolarFX film and a shade for the front and back windows, then drag the slider to compare it with no tint. Front windows only offer shades that are legal in Texas.</p>
+    <div class="sim" style="margin-top:20px">
+      <div>
+        <div class="seg" id="vehSeg" role="group" aria-label="Vehicle"></div>
+        <div class="stage" style="margin-top:10px"><canvas id="simCv" role="img" aria-label="Vehicle preview with selected tint"></canvas></div>
+        <label style="display:flex;gap:10px;align-items:center;font-size:13px;color:var(--muted);margin-top:8px">Before / after<input id="simRange" type="range" min="0" max="100" value="0" style="flex:1;accent-color:var(--red);height:28px"></label>
+      </div>
+      <div class="ctl">
+        <h4 id="hFilm">Film</h4><div class="seg" id="filmSeg" role="group" aria-labelledby="hFilm"></div>
+        <h4 id="hFront">Front windows</h4><div class="chips" id="frontChips" role="group" aria-labelledby="hFront"></div>
+        <p class="note">Texas law allows 25% or lighter on the front side windows.</p>
+        <h4 id="hRear">Rear windows</h4><div class="chips" id="rearChips" role="group" aria-labelledby="hRear"></div>
+        <table class="spec"><tr><td>UV rejected</td><td>99%</td></tr><tr><td>Infrared rejected</td><td id="sIR">-</td></tr><tr><td>Total solar energy rejected</td><td id="sTS">-</td></tr></table>
+      </div>
+    </div>
+    <div class="row" style="margin-top:20px"><a class="btn" href="tel:+19037537456">Call 903-753-7456 to book</a></div>
   </div></div>
 </section>
 </main>
@@ -43,6 +56,6 @@
   <div><a href="https://www.facebook.com/trimshooplongview">Facebook</a> · <a href="https://www.yelp.com/biz/the-trim-shop-longview">Yelp</a> · <a href="https://www.google.com/maps/dir/?api=1&amp;destination=The+Trim+Shop,+103+W+Marshall+Ave,+Longview,+TX+75601">Directions</a><br>© <span id="yr">2026</span> The Trim Shop</div>
 </div></footer>
 
-<script src="js/site.js" defer></script>
+<script src="js/site.js?v=996f95d5" defer></script>
 </body>
 </html>

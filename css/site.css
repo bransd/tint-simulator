@@ -245,9 +245,8 @@ html[data-theme=b]{color-scheme:dark;--red:#D91E36;--red-dk:#B8172C;--ink:#EEF2F
 /* ---- live site additions ---- */
 .mapframe{width:100%;aspect-ratio:4/3;border:0;border-radius:10px;display:block;background:var(--mist)}
 [data-theme=a] .mapframe{border-radius:20px}[data-theme=b] .mapframe{border-radius:6px}
-.simframe{width:100%;height:900px;border:0;border-radius:12px;display:block;background:#f0f0f2;margin-top:20px}
-[data-theme=a] .simframe{border-radius:20px}[data-theme=b] .simframe{border-radius:6px}
-@media(max-width:700px){.simframe{height:1100px}}
+.chips button small{font-size:11px;font-weight:500;line-height:1.2}
+.sim .note{margin-top:6px}
 .callcard{display:grid;gap:14px;align-content:start;background:var(--mist);border:1px solid var(--line);border-radius:12px;padding:22px}
 [data-theme=a] .callcard{border-radius:20px;border:0}
 [data-theme=b] .callcard{background:var(--panel);border-color:var(--line);border-radius:6px}

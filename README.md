@@ -2,13 +2,15 @@
 
 Static site for The Trim Shop, 103 W Marshall Ave, Longview, TX. Plain HTML, CSS and JavaScript, no build step, hosted on GitHub Pages.
 
-The window tint simulator app is in `simulator/`. Add `?embed=true` for the compact view used inside the site. Old links to this repo's address with `?embed=true` are sent on to `simulator/`.
+The site's Tint Simulator page has its own built-in simulator with four vehicles (sedan, SUV, pickup and coupe), drawn from `img/cars.jpg` with the window outlines in `js/site.js`. Front windows only offer 30% and lighter.
+
+The original 16-vehicle simulator app is still in `simulator/`, but the site doesn't link to it. Old links to this repo's address with `?embed=true` are sent on to `simulator/`, so anything that still embeds the old address keeps working.
 
 ## Pages
 
 - `index.html`: Home
 - `services.html`: Services and the Texas tint law summary
-- `tint-simulator.html`: the simulator page, which embeds `simulator/?embed=true`
+- `tint-simulator.html`: the simulator page, with the built-in four-vehicle simulator
 - `our-work.html`: photo gallery
 - `about.html`: About and contact, with a Google map
 - `404.html`: page not found

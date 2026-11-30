@@ -83,26 +83,8 @@ if(filters) filters.addEventListener('click',e=>{const b=e.target.closest('butto
   filters.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
   document.querySelectorAll('#gallery figure').forEach(f=>f.hidden=!(b.dataset.f==='all'||f.dataset.cat===b.dataset.f));});
 
-/* design switch */
+/* section tabs */
 let activeSec='home';
-const sw=document.querySelector('.switch');
-function setDesign(t){
-  document.documentElement.setAttribute('data-theme',t);
-  sw.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));
-  try{localStorage.setItem('ts-design',t)}catch(e){}
-  requestAnimationFrame(()=>{drawHero();drawSim();});
-}
-const ONE_PAGE='classic.html', PAGE_FOR={home:'./',services:'services.html',simulator:'tint-simulator.html',work:'our-work.html',about:'about.html',contact:'about.html#contact'};
-const pageKey=()=>({'services.html':'services','tint-simulator.html':'simulator','our-work.html':'work','about.html':location.hash==='#contact'?'contact':'about'})[location.pathname.split('/').pop()]||'home';
-sw.addEventListener('click',e=>{
-  const b=e.target.closest('button'); if(!b) return;
-  const t=b.dataset.t, one=document.body.classList.contains('onepage');
-  // Classic lives on its own one-page file; Clean and Bold use the separate pages
-  if(one!==(t==='c')){try{localStorage.setItem('ts-design',t)}catch(_){} location.replace(one?(PAGE_FOR[activeSec]||'./'):ONE_PAGE+'#'+pageKey()); return;}
-  setDesign(t);
-});
-sw.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===document.documentElement.getAttribute('data-theme')));
-
 /* contact form */
 const form=document.getElementById('contactForm');
 if(form){
@@ -131,7 +113,7 @@ if(heroCv||simCv){
   img.src='img/cars.jpg';
 }
 
-/* one-page Classic: the tab for the section on screen is highlighted */
+/* one scrolling page: the tab for the section on screen is highlighted */
 if(document.body.classList.contains('onepage')){
   const head=document.querySelector('header'), navEl=document.querySelector('header nav');
   const tabs=[...navEl.querySelectorAll('a[href^="#"]')];

@@ -2,7 +2,7 @@
 
 Static site for The Trim Shop, 103 W Marshall Ave, Longview, TX. Plain HTML, CSS and JavaScript, no build step, hosted on GitHub Pages.
 
-The site's Tint Simulator page has its own built-in simulator with four vehicles (sedan, SUV, pickup and coupe), drawn from `img/cars.jpg` with the window outlines in `js/site.js`. Front windows only offer 30% and lighter.
+The site's Tint Simulator page has its own built-in simulator with four vehicles (sedan, SUV, pickup and coupe), drawn from `img/cars.jpg` with the window outlines in `js/site.js`. Front windows offer 25% (the Texas limit) and lighter. The film specs list no 25% shade, so the heat numbers show a dash for it.
 
 The original 16-vehicle simulator app is still in `simulator/`, but the site doesn't link to it. Old links to this repo's address with `?embed=true` are sent on to `simulator/`, so anything that still embeds the old address keeps working.
 

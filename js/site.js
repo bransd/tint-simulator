@@ -6,7 +6,7 @@ const FILMS = {
   ceramic: {name:'Black FX3 ceramic', c:[6,10,28], shades:[[5,66,79],[15,64,79],[20,61,79],[30,57,79],[35,56,79],[42,54,79],[45,52,79],[55,50,79],[65,49,86]]},
   carbon: {name:'Carbon FX', c:[22,16,8], shades:[[5,42,0],[15,41,0],[20,40,0],[30,37,0],[35,37,0],[43,33,0],[50,30,0]]}
 };
-const NAMES = {5:'Limo',15:'Dark',20:'Med dark',30:'Medium',35:'Med light',42:'Light',43:'Light',45:'Light',50:'Light',55:'Very light',65:'Ultra light'};
+const NAMES = {5:'Limo',15:'Dark',20:'Med dark',25:'Darkest legal',30:'Medium',35:'Med light',42:'Light',43:'Light',45:'Light',50:'Light',55:'Very light',65:'Ultra light'};
 const img = new Image();
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -42,7 +42,8 @@ const LEGAL_FRONT=25; // Texas: front side windows 25% or lighter
 const st={v:0,film:'ceramic',front:null,rear:null};
 const vehSeg=document.getElementById('vehSeg'), filmSeg=document.getElementById('filmSeg'), simCv=document.getElementById('simCv'), simRange=document.getElementById('simRange');
 function chipRow(el, zone){
-  const opts=[null,...FILMS[st.film].shades.map(s=>s[0]).filter(v=>zone!=='front'||v>=LEGAL_FRONT)];
+  const base=FILMS[st.film].shades.map(s=>s[0]);
+  const opts=[null,...(zone==='front'?[LEGAL_FRONT,...base.filter(v=>v>LEGAL_FRONT)]:base)];
   el.innerHTML=opts.map(o=>{const on=st[zone]===o, a=o==null?0:(1-o/100)*.9+.05;
     return '<button type="button" data-z="'+zone+'" data-o="'+(o==null?'':o)+'" aria-pressed="'+on+'">'+(o==null?'None':o+'%')+'<i style="background:rgba(30,40,48,'+a+')"></i><small>'+(o==null?'':NAMES[o])+'</small></button>';}).join('');
 }
@@ -67,7 +68,7 @@ if(simBox) simBox.addEventListener('click',e=>{
   const t=e.target.closest('button'); if(!t) return;
   const key=t.dataset.v!=null?'[data-v="'+t.dataset.v+'"]':t.dataset.f?'[data-f="'+t.dataset.f+'"]':'[data-z="'+t.dataset.z+'"][data-o="'+t.dataset.o+'"]', had=document.activeElement===t;
   if(t.dataset.v!=null) st.v=+t.dataset.v;
-  else if(t.dataset.f){st.film=t.dataset.f; const ok=FILMS[st.film].shades.map(s=>s[0]); if(!ok.includes(st.front)||st.front<LEGAL_FRONT) st.front=null; if(!ok.includes(st.rear)) st.rear=null;}
+  else if(t.dataset.f){st.film=t.dataset.f; const ok=FILMS[st.film].shades.map(s=>s[0]); if(st.front!==LEGAL_FRONT&&(!ok.includes(st.front)||st.front<LEGAL_FRONT)) st.front=null; if(!ok.includes(st.rear)) st.rear=null;}
   else if(t.dataset.z){st[t.dataset.z]=t.dataset.o===''?null:+t.dataset.o;}
   renderSim();
   if(had){const n=simBox.querySelector(key); if(n) n.focus();}

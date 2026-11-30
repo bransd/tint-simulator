@@ -1,0 +1,43 @@
+# The Trim Shop website and tint simulator
+
+Static site for The Trim Shop, 103 W Marshall Ave, Longview, TX. Plain HTML, CSS and JavaScript, no build step, hosted on GitHub Pages.
+
+The window tint simulator app is in `simulator/`. Add `?embed=true` for the compact view used inside the site. Old links to this repo's address with `?embed=true` are sent on to `simulator/`.
+
+## Pages
+
+- `index.html`: Home
+- `services.html`: Services and the Texas tint law summary
+- `tint-simulator.html`: the simulator page, which embeds `simulator/?embed=true`
+- `our-work.html`: photo gallery
+- `about.html`: About and contact, with a Google map
+- `404.html`: page not found
+
+Styles are in `css/site.css`, the script in `js/site.js`, and photos in `img/`.
+
+## Two looks while we decide
+
+Every page has a bar at the top to switch between **Clean** (white, Inter) and **Bold** (black, Barlow Condensed). The choice is remembered in the browser.
+
+Once a look is picked:
+
+1. Delete the `<div class="mock">…</div>` bar from each page.
+2. In each page's `<head>`, change the theme script so it always sets the chosen look (`"a"` for Clean, `"b"` for Bold).
+
+## Contact form
+
+The form on `about.html` is built but not connected yet. Until it is, pressing Send asks people to call 903-753-7456 instead.
+
+To switch it on, set the form's `action` to a form service's address and change `data-ready="no"` to `data-ready="yes"`. The script posts the fields (name, phone, email, message, subject) as form data and asks for a JSON reply, which works with the common free services:
+
+- **FormSubmit** (no account): set `action` to `https://formsubmit.co/ajax/` followed by the shop's email address. The first message sends a confirmation email to that address, and someone has to click it. FormSubmit then gives a random alias to use in place of the address so it isn't visible in the page.
+- **Web3Forms**: get an access key for the shop's email address on its site, set `action` to `https://api.web3forms.com/submit`, and add `<input type="hidden" name="access_key" value="…">` inside the form.
+
+A hidden `website` field catches spam bots. Messages that fill it in are dropped.
+
+## Before it replaces trimshoplongview.com
+
+1. Remove `<meta name="robots" content="noindex">` from every page. It keeps search engines from listing this preview copy.
+2. Add a `CNAME` file containing `trimshoplongview.com`, and set the custom domain under Settings > Pages.
+3. Point the domain's DNS at GitHub Pages, then turn on Enforce HTTPS.
+4. Swap in the original photo files from the shop. The current ones are screen captures from the old site.

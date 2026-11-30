@@ -226,4 +226,5 @@ h4.card-h{margin:0;font:700 20px/1.2 Inter,system-ui,sans-serif;letter-spacing:-
 @media(max-width:600px){
 nav a{padding:10px 10px}
 .sec-title p{font-size:17px}
+#services .split .grid3{grid-template-columns:minmax(0,1fr)!important}
 }

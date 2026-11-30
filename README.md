@@ -14,7 +14,7 @@ The original 16-vehicle simulator app is still in `simulator/`, but the site doe
 - `404.html`: page not found
 - `services.html`, `tint-simulator.html`, `our-work.html`, `about.html` and `classic.html`: the old preview pages, which now just forward to the matching section of `index.html` so shared links keep working. They can be deleted once nobody uses them.
 
-Styles are in `css/site.css`, the script in `js/site.js`, and photos in `img/`. The storefront photos (`img/shop-front.jpg` for the banner and `img/shop-corner.jpg` in About) show the building after its new charcoal and red paint.
+Styles are in `css/site.css`, the script in `js/site.js`, and photos in `img/`. The storefront photos (`img/shop-front-v2.jpg` for the banner, with a reflected person edited out of the door glass, and `img/shop-corner.jpg` in About) show the building after its new charcoal and red paint.
 
 ## Contact form
 

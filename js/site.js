@@ -149,7 +149,7 @@ if(document.body.classList.contains('onepage')){
   };
   const spy=()=>{
     if(Date.now()<lockUntil||!secs.length) return;
-    const line=head.offsetHeight+60; let id=secs[0].id;
+    const line=head.offsetHeight+(innerHeight-head.offsetHeight)*.35; let id=secs[0].id;
     secs.forEach(s=>{if(s.getBoundingClientRect().top<=line) id=s.id;});
     if(innerHeight+scrollY>=document.documentElement.scrollHeight-4) id=secs[secs.length-1].id;
     if(id!==activeSec) show(id);
@@ -160,7 +160,8 @@ if(document.body.classList.contains('onepage')){
   pad(); spy();
   const start=location.hash.slice(1); let moved=false;
   ['wheel','touchstart','keydown'].forEach(ev=>addEventListener(ev,()=>{moved=true;},{passive:true,once:true}));
-  addEventListener('load',()=>{const t=start&&document.getElementById(start); if(t&&!moved) t.scrollIntoView({behavior:'instant',block:'start'});});
+  const land=()=>{const t=start&&document.getElementById(start); if(t&&!moved){t.scrollIntoView({behavior:'instant',block:'start'}); spy();}};
+  addEventListener('load',land); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(land);
 }
 
 })();
